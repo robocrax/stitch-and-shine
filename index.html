@@ -275,12 +275,7 @@ footer .big em{font-family:var(--serif);font-weight:400;color:#2a2230}
   .dock .btn{flex:1;justify-content:center;box-shadow:0 14px 30px rgba(0,0,0,.45)}
 }
 
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .loader{display:none}
-  .js h1 .row>span,.js .fade-up{transform:none;opacity:1}
-  .js [data-split] .w>span,.js [data-reveal],.js .perks li,.js .chip{opacity:1;transform:none}
-}
+/* Motion always plays, by the owner's choice: no prefers-reduced-motion handling here or in the script. */
 </style>
 </head>
 <body>
@@ -517,7 +512,6 @@ footer .big em{font-family:var(--serif);font-weight:400;color:#2a2230}
 
 <script>
 (() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(pointer: fine)').matches;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -546,13 +540,12 @@ footer .big em{font-family:var(--serif);font-weight:400;color:#2a2230}
     if (p.getAttribute('vector-effect')) mp.setAttribute('vector-effect', p.getAttribute('vector-effect'));
     const len = p.getTotalLength();
     mp.style.strokeDasharray = len + 1;
-    mp.style.strokeDashoffset = reduce ? 0 : len + 1;
+    mp.style.strokeDashoffset = len + 1;
     m.appendChild(mp); defs.appendChild(m);
     p.setAttribute('mask', `url(#${id})`);
     p._len = len + 1; p._m = mp;
     p.draw = t => { mp.style.strokeDashoffset = (1 - clamp(t, 0, 1)) * p._len; };
     const mode = p.dataset.sew;
-    if (reduce) return;
     if (mode === 'load') {
       mp.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(.6,0,.2,1) 2.7s';
       requestAnimationFrame(() => requestAnimationFrame(() => p.draw(1)));
@@ -653,7 +646,7 @@ footer .big em{font-family:var(--serif);font-weight:400;color:#2a2230}
     }
     requestAnimationFrame(frame);
   };
-  if (!reduce) requestAnimationFrame(frame); else { resize(); }
+  requestAnimationFrame(frame);
 
   /* ---------- headlight before/after ---------- */
   const headlight = (cloudy, k) => `
@@ -696,7 +689,6 @@ footer .big em{font-family:var(--serif);font-weight:400;color:#2a2230}
   const setX = v => ba.style.setProperty('--x', v + '%');
   range.addEventListener('input', () => { touched = true; setX(range.value); });
   function baIntro() {
-    if (reduce) return;
     const seq = [[50, 18, 900], [18, 82, 1300], [82, 50, 900]];
     let i = 0;
     const run = () => {
@@ -720,7 +712,7 @@ footer .big em{font-family:var(--serif);font-weight:400;color:#2a2230}
     let artVisible = false;
     new IntersectionObserver(([e]) => artVisible = e.isIntersecting).observe($('#dressArt'));
     const nloop = now => {
-      if (artVisible && !reduce) {
+      if (artVisible) {
         const k = (now / 3200) % 1, ping = k < .5 ? k * 2 : 2 - k * 2;
         const pt = hem.getPointAtLength(ping * L), pt2 = hem.getPointAtLength(clamp(ping * L + 1, 0, L));
         const ang = Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 57.3 - 28;
@@ -729,8 +721,7 @@ footer .big em{font-family:var(--serif);font-weight:400;color:#2a2230}
       }
       requestAnimationFrame(nloop);
     };
-    if (!reduce) requestAnimationFrame(nloop);
-    else { const pt = hem.getPointAtLength(L * .6); needle.setAttribute('transform', `translate(${pt.x} ${pt.y - 8}) rotate(-28)`); }
+    requestAnimationFrame(nloop);
   }
 
   /* ---------- process thread: weaves under each step card ---------- */
@@ -760,7 +751,7 @@ footer .big em{font-family:var(--serif);font-weight:400;color:#2a2230}
   pm.append(pmp); procSvg.prepend(pm); proc.setAttribute('mask', 'url(#procMask)');
   const syncProc = () => { buildProc(); pmp.setAttribute('d', proc.getAttribute('d')); pmp.style.strokeDasharray = procLen; };
   proc.draw = t => {
-    t = reduce ? 1 : clamp(t, 0, 1);
+    t = clamp(t, 0, 1);
     pmp.style.strokeDashoffset = (1 - t) * procLen;
     try { const pt = proc.getPointAtLength(t * (procLen - 1)); knot.setAttribute('cx', pt.x); knot.setAttribute('cy', pt.y); } catch (e) {}
     knot.style.opacity = t > 0.01 ? 1 : 0;
@@ -772,7 +763,7 @@ footer .big em{font-family:var(--serif);font-weight:400;color:#2a2230}
   const prog = $('#progPath'), nav = $('#nav'), dock = $('#dock');
   const onScroll = () => {
     const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
-    if (!reduce) prog.draw(y / max);
+    prog.draw(y / max);
     nav.classList.toggle('scrolled', y > 40);
     dock.classList.toggle('show', y > innerHeight * .6);
     const r = procBox.getBoundingClientRect();
@@ -781,7 +772,7 @@ footer .big em{font-family:var(--serif);font-weight:400;color:#2a2230}
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   /* ---------- magnetic buttons & tilt cards ---------- */
-  if (fine && !reduce) {
+  if (fine) {
     $$('.magnetic').forEach(b => {
       b.addEventListener('pointermove', e => {
         const r = b.getBoundingClientRect();
