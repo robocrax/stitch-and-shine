@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stitch &amp; Shine Papakura · Headlight Restoration &amp; Clothing Alterations</title>
+<meta name="description" content="Headlight restoration and clothing alterations from one home business on Fredrick Hanson Road, Papakura. Both from $5. Call 022 020 1564.">
+<style>
+  :root{
+    --ink:#16131a;
+    --ink-2:#221d28;
+    --gold:#f5b81c;
+    --gold-2:#ffd45c;
+    --plum:#6b1f5c;
+    --pink:#d9468f;
+    --rose:#f7d6e6;
+    --cream:#fffaf2;
+    --muted:#6f6676;
+    --line:#e9e1ea;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+  a{color:inherit}
+  img,svg{display:block;max-width:100%}
+  .wrap{width:min(1120px,92vw);margin:0 auto}
+
+  /* ---------- header ---------- */
+  header.top{position:sticky;top:0;z-index:20;background:rgba(22,19,26,.92);backdrop-filter:blur(8px);color:#fff}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.3px;font-size:1.15rem}
+  .brand .mark{width:34px;height:34px}
+  .brand b{color:var(--gold)}
+  .brand i{font-style:normal;color:#f39ac6}
+  nav.links{display:flex;gap:22px;font-size:.95rem}
+  nav.links a{text-decoration:none;opacity:.85}
+  nav.links a:hover{opacity:1;color:var(--gold)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+  .btn-gold{background:var(--gold);color:var(--ink)}
+  .btn-pink{background:var(--pink);color:#fff}
+  .btn-ghost{border-color:currentColor;color:#fff}
+  .top .btn{padding:9px 16px;font-size:.92rem}
+  @media (max-width:760px){nav.links{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:560px;color:#fff;overflow:hidden}
+  .hero .half{position:relative;padding:72px 6vw 96px;display:flex;flex-direction:column;justify-content:center}
+  .hero .car{padding-right:140px}
+  .hero .cloth{padding-left:150px}
+  .hero .car{background:radial-gradient(circle at 30% 20%,#2c2733 0%,var(--ink) 70%)}
+  .hero .cloth{background:radial-gradient(circle at 70% 20%,#a83a86 0%,var(--plum) 75%)}
+  .hero .half::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.08;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:18px 18px}
+  .hero .tag{display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:6px 12px;border-radius:6px;margin-bottom:14px;width:max-content}
+  .car .tag{background:var(--gold);color:var(--ink)}
+  .cloth .tag{background:#fff;color:var(--plum)}
+  .hero h2{font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.1;margin:0 0 12px;font-weight:900}
+  .car h2 span{color:var(--gold)}
+  .cloth h2 span{font-family:"Brush Script MT","Segoe Script",cursive;font-weight:400;color:#ffd6ea;font-size:1.15em}
+  .hero p{margin:0 0 22px;max-width:40ch;opacity:.9}
+  .hero .art{position:absolute;opacity:.22;pointer-events:none}
+  .car .art{right:-40px;bottom:-30px;width:300px}
+  .cloth .art{left:-30px;bottom:-30px;width:260px}
+
+  .seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;width:210px;height:210px;border-radius:50%;background:var(--cream);color:var(--ink);display:grid;place-items:center;text-align:center;box-shadow:0 0 0 8px var(--gold),0 0 0 16px var(--pink),0 24px 50px rgba(0,0,0,.35)}
+  .seal small{display:block;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;font-weight:800;color:var(--muted)}
+  .seal strong{display:block;font-size:1.65rem;line-height:1.05;font-weight:900}
+  .seal strong em{font-style:normal;color:var(--pink)}
+  .seal .amp{display:block;font-size:2.2rem;color:var(--gold);line-height:.9;font-family:Georgia,serif}
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr}
+    .hero .half,.hero .car,.hero .cloth{padding:56px 7vw 64px}
+    .seal{position:relative;left:auto;top:auto;transform:none;margin:-40px auto;width:180px;height:180px}
+    .hero{display:flex;flex-direction:column}
+    .seal strong{font-size:1.4rem}
+  }
+
+  /* ---------- strip ---------- */
+  .strip{background:var(--gold);color:var(--ink);font-weight:800}
+  .strip .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;padding:14px 0;font-size:.98rem}
+  .strip span::before{content:"✦ ";color:var(--plum)}
+
+  /* ---------- sections ---------- */
+  section{padding:84px 0}
+  .eyebrow{font-size:.8rem;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--pink)}
+  h3.title{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15;margin:6px 0 14px;font-weight:900}
+  .lead{color:var(--muted);max-width:62ch;margin:0}
+
+  .services{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px}
+  @media (max-width:860px){.services{grid-template-columns:1fr}}
+  .card{border-radius:var(--radius);overflow:hidden;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(40,20,50,.06)}
+  .card .head{padding:28px 120px 22px 28px;color:#fff;position:relative}
+  .card.c-car .head{background:var(--ink)}
+  .card.c-cloth .head{background:linear-gradient(120deg,var(--plum),var(--pink))}
+  .card .head h4{margin:0;font-size:1.5rem;font-weight:900}
+  .card .head p{margin:4px 0 0;opacity:.85}
+  .card .price{position:absolute;right:22px;top:22px;text-align:center;border-radius:12px;padding:8px 12px;font-weight:900;line-height:1}
+  .card .price small{display:block;font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;margin-bottom:3px}
+  .card .price b{font-size:1.6rem}
+  .c-car .price{background:var(--gold);color:var(--ink)}
+  .c-cloth .price{background:#fff;color:var(--plum)}
+  .card .body{padding:24px 28px 30px;flex:1;display:flex;flex-direction:column}
+  ul.ticks{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px}
+  ul.ticks li{display:flex;gap:10px;align-items:flex-start}
+  ul.ticks li::before{content:"";flex:0 0 22px;height:22px;border-radius:50%;margin-top:1px;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%2316131a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+  .c-cloth ul.ticks li::before{background-color:var(--rose);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%236b1f5c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+  .card .body .btn{margin-top:auto;align-self:flex-start}
+
+  /* before / after */
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 22px}
+  .ba figure{margin:0;border-radius:12px;overflow:hidden;background:#1e1a22;position:relative}
+  .ba figcaption{position:absolute;left:8px;top:8px;background:var(--gold);color:var(--ink);font-size:.68rem;font-weight:900;letter-spacing:1.5px;padding:3px 8px;border-radius:4px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+  .chip{background:var(--rose);color:var(--plum);font-weight:700;font-size:.88rem;padding:6px 12px;border-radius:999px}
+
+  /* ---------- why / both ---------- */
+  .both{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+  .both .lead{color:#cfc6d6}
+  .both .eyebrow{color:var(--gold)}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+  @media (max-width:860px){.grid3{grid-template-columns:1fr}}
+  .tile{background:var(--ink-2);border:1px solid #352d3c;border-radius:var(--radius);padding:26px}
+  .tile .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px;font-size:1.4rem}
+  .tile:nth-child(1) .ico{background:var(--gold);color:var(--ink)}
+  .tile:nth-child(2) .ico{background:var(--pink)}
+  .tile:nth-child(3) .ico{background:linear-gradient(135deg,var(--gold) 50%,var(--pink) 50%)}
+  .tile h5{margin:0 0 6px;font-size:1.15rem}
+  .tile p{margin:0;color:#cfc6d6}
+
+  /* ---------- about ---------- */
+  .about .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+  @media (max-width:860px){.about .wrap{grid-template-columns:1fr}}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .duo .p{border-radius:var(--radius);padding:26px 20px;text-align:center;color:#fff}
+  .duo .p:first-child{background:var(--ink);transform:rotate(-2deg)}
+  .duo .p:last-child{background:linear-gradient(135deg,var(--plum),var(--pink));transform:rotate(2deg) translateY(18px)}
+  .duo .p .em{font-size:2.6rem;line-height:1}
+  .duo .p b{display:block;margin-top:10px;font-size:1.05rem}
+  .duo .p span{font-size:.88rem;opacity:.85}
+
+  /* ---------- steps ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px;counter-reset:s}
+  @media (max-width:860px){.steps{grid-template-columns:1fr}}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;position:relative}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;top:-18px;left:24px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:var(--gold);color:var(--ink);box-shadow:0 0 0 5px var(--cream)}
+  .step:nth-child(2)::before{background:var(--pink);color:#fff}
+  .step h5{margin:10px 0 6px;font-size:1.1rem}
+  .step p{margin:0;color:var(--muted)}
+
+  /* ---------- contact ---------- */
+  .contact{background:linear-gradient(115deg,var(--ink) 0 50%,var(--plum) 50% 100%);color:#fff}
+  .contact .box{background:var(--cream);color:var(--ink);border-radius:24px;padding:44px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+  @media (max-width:860px){.contact .box{grid-template-columns:1fr;padding:30px}}
+  .phone{font-size:clamp(2rem,5vw,3.1rem);font-weight:900;letter-spacing:1px;text-decoration:none;display:block;margin:8px 0 18px;background:linear-gradient(90deg,#c98a00,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px}
+  .info{display:grid;gap:18px;align-content:start}
+  .info div{display:flex;gap:14px}
+  .info .i{flex:0 0 42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--rose);font-size:1.2rem}
+  .info b{display:block}
+  .info span{color:var(--muted);font-size:.95rem}
+
+  footer{background:var(--ink);color:#bdb3c4;font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:26px 0}
+  footer b{color:#fff}
+
+  /* floating call button on phones */
+  .fab{display:none}
+  @media (max-width:760px){
+    .fab{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:10px}
+    .fab a{flex:1;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+    footer{padding-bottom:70px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="#f5b81c"/>
+        <path d="M20 1a19 19 0 0 1 0 38z" fill="#d9468f"/>
+        <path d="M9 20h9M11 14l7 3M11 26l7-3" stroke="#16131a" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M24 12c4 3 4 13 0 16" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-dasharray="3 3"/>
+      </svg>
+      <span><b>Stitch</b> &amp; <i>Shine</i></span>
+    </a>
+    <nav class="links">
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#about">About us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-gold" href="tel:+64220201564">📞 022 020 1564</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="half car">
+    <span class="tag">For your car</span>
+    <h2>Headlight<br><span>Restoration</span></h2>
+    <p>Cloudy? Yellow? Faded? Get your headlights looking clear and new again, and pass that WOF with confidence.</p>
+    <div><a class="btn btn-gold" href="#headlights">See headlight service</a></div>
+    <svg class="art" viewBox="0 0 200 120" aria-hidden="true"><path d="M10 80c10-40 60-70 120-70 30 0 55 10 60 30 4 18-10 40-40 55-30 15-80 20-110 15C20 108 6 98 10 80z" fill="none" stroke="#f5b81c" stroke-width="5"/><circle cx="120" cy="55" r="26" fill="none" stroke="#f5b81c" stroke-width="5"/><circle cx="62" cy="68" r="16" fill="none" stroke="#f5b81c" stroke-width="5"/></svg>
+  </div>
+
+  <div class="seal" aria-label="Two services, one address">
+    <div>
+      <small>Papakura's</small>
+      <strong>Stitch<span class="amp">&amp;</span><em>Shine</em></strong>
+      <small style="margin-top:6px">Both from $5</small>
+    </div>
+  </div>
+
+  <div class="half cloth">
+    <span class="tag">For your clothes</span>
+    <h2>Clothing<br><span>Alterations</span></h2>
+    <p>Dresses, pants, saree adjustments and general repairs, done with love &amp; care for a perfect fit.</p>
+    <div><a class="btn btn-ghost" href="#alterations">See alterations service</a></div>
+    <svg class="art" viewBox="0 0 200 200" aria-hidden="true"><circle cx="60" cy="140" r="30" fill="none" stroke="#fff" stroke-width="6"/><circle cx="140" cy="140" r="30" fill="none" stroke="#fff" stroke-width="6"/><path d="M80 118L170 10M120 118L30 10" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>
+  </div>
+</div>
+
+<div class="strip">
+  <div class="wrap">
+    <span>Fast</span><span>Affordable</span><span>Friendly</span><span>Professional</span><span>Fredrick Hanson Road, Papakura</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="eyebrow">Two trades, one household</div>
+    <h3 class="title">Sort the car <em style="font-style:normal;color:var(--pink)">and</em> the wardrobe in one stop</h3>
+    <p class="lead">One of us brings tired headlights back to life; the other makes your clothes fit just right. Same friendly couple, same address, same phone number.</p>
+
+    <div class="services">
+      <!-- headlights -->
+      <article class="card c-car" id="headlights">
+        <div class="head">
+          <h4>Headlight Restoration</h4>
+          <p>Clear, bright and road-ready</p>
+          <div class="price"><small>From</small><b>$5</b><small style="margin:3px 0 0">each light</small></div>
+        </div>
+        <div class="body">
+          <div class="ba">
+            <figure>
+              <figcaption>BEFORE</figcaption>
+              <svg viewBox="0 0 160 100" aria-label="Cloudy yellow headlight"><rect width="160" height="100" fill="#1e1a22"/><path d="M14 70c6-30 40-52 86-52 26 0 44 8 46 24 2 16-10 30-34 38-24 8-62 10-84 6-10-2-16-8-14-16z" fill="#b59a5a" stroke="#555" stroke-width="3"/><path d="M14 70c6-30 40-52 86-52" fill="none" stroke="#d8c58c" stroke-width="5" opacity=".5"/><circle cx="96" cy="50" r="16" fill="#a38a4c"/><circle cx="54" cy="60" r="10" fill="#a38a4c"/></svg>
+            </figure>
+            <figure>
+              <figcaption>AFTER</figcaption>
+              <svg viewBox="0 0 160 100" aria-label="Clear restored headlight"><rect width="160" height="100" fill="#1e1a22"/><path d="M14 70c6-30 40-52 86-52 26 0 44 8 46 24 2 16-10 30-34 38-24 8-62 10-84 6-10-2-16-8-14-16z" fill="#dfe7ee" stroke="#555" stroke-width="3"/><circle cx="96" cy="50" r="16" fill="#fff" stroke="#9fb0bf" stroke-width="3"/><circle cx="54" cy="60" r="10" fill="#fff" stroke="#9fb0bf" stroke-width="3"/><path d="M30 56c10-18 30-28 56-30" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M138 16l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#f5b81c"/></svg>
+            </figure>
+          </div>
+          <ul class="ticks">
+            <li>Improve night visibility</li>
+            <li>Increase safety on the road</li>
+            <li>Enhance your vehicle's appearance</li>
+            <li>Perfect before a WOF check</li>
+          </ul>
+          <a class="btn btn-gold" href="tel:+64220201564">Book headlights</a>
+        </div>
+      </article>
+
+      <!-- alterations -->
+      <article class="card c-cloth" id="alterations">
+        <div class="head">
+          <h4>Perfect Fit Alterations</h4>
+          <p>Clothing alterations with love &amp; care ❤</p>
+          <div class="price"><small>From</small><b>$5</b></div>
+        </div>
+        <div class="body">
+          <div class="chips">
+            <span class="chip">👗 Dresses</span>
+            <span class="chip">👖 Pants</span>
+            <span class="chip">🥻 Saree adjustments</span>
+            <span class="chip">🧵 General repairs</span>
+          </div>
+          <ul class="ticks">
+            <li>Hems taken up or let down</li>
+            <li>Waists and seams taken in or let out</li>
+            <li>Saree blouses and drapes adjusted to fit</li>
+            <li>Rips, tears, zips and buttons sorted</li>
+          </ul>
+          <a class="btn btn-pink" href="tel:+64220201564">Book alterations</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WHY BOTH -->
+<section class="both">
+  <div class="wrap">
+    <div class="eyebrow">Why people love us</div>
+    <h3 class="title">Local, honest, and easy on the wallet</h3>
+    <p class="lead">We're a husband-and-wife team working from home in Papakura, so you get small-business care without the big-shop prices.</p>
+    <div class="grid3">
+      <div class="tile"><div class="ico">💡</div><h5>Starting from just $5</h5><p>Both services start at $5. Tell us what you need and we'll give you a clear price before we start.</p></div>
+      <div class="tile"><div class="ico">⚡</div><h5>Fast turnaround</h5><p>Quick, tidy work so you're back on the road and back in your favourite outfit sooner.</p></div>
+      <div class="tile"><div class="ico">🤝</div><h5>Two jobs, one visit</h5><p>Bring the car <em>and</em> the clothes. Drop off a hem while your headlights get done.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Meet the power couple</div>
+      <h3 class="title">One fixes the lights.<br>One fixes the fit.</h3>
+      <p class="lead">We started with two separate side businesses and quickly noticed our customers needed both. Now <b>Stitch &amp; Shine</b> brings them together under one roof on Fredrick Hanson Road.</p>
+      <p class="lead" style="margin-top:14px">Whether it's foggy headlights before a WOF or a saree that needs to be just right for a wedding, we take the same pride in every job.</p>
+    </div>
+    <div class="duo">
+      <div class="p"><div class="em">🚗✨</div><b>The Shine</b><span>Headlight restoration</span></div>
+      <div class="p"><div class="em">🧵✂️</div><b>The Stitch</b><span>Clothing alterations</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how" style="padding-top:20px">
+  <div class="wrap">
+    <div class="eyebrow">How it works</div>
+    <h3 class="title">Three easy steps</h3>
+    <div class="steps">
+      <div class="step"><h5>Call or text</h5><p>Ring or message 022 020 1564. Tell us about your car, your clothes, or both.</p></div>
+      <div class="step"><h5>Pop round</h5><p>Bring your car or garment to Fredrick Hanson Road, Papakura, at a time that suits.</p></div>
+      <div class="step"><h5>Pick up &amp; enjoy</h5><p>Drive off with crystal-clear headlights and walk out in clothes that fit perfectly.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="box">
+      <div>
+        <div class="eyebrow">Get in touch</div>
+        <h3 class="title" style="margin-bottom:0">Ready to shine (or get stitched)?</h3>
+        <a class="phone" href="tel:+64220201564">022 020 1564</a>
+        <div class="ctas">
+          <a class="btn btn-gold" href="tel:+64220201564">📞 Call now</a>
+          <a class="btn btn-pink" href="sms:+64220201564">💬 Send a text</a>
+        </div>
+      </div>
+      <div class="info">
+        <div><span class="i">📍</span><p style="margin:0"><b>Fredrick Hanson Road, Papakura</b><span>Serving Papakura and surrounding areas</span></p></div>
+        <div><span class="i">🚗</span><p style="margin:0"><b>Headlight Restoration</b><span>From $5 per headlight</span></p></div>
+        <div><span class="i">🧵</span><p style="margin:0"><b>Clothing Alterations</b><span>From $5</span></p></div>
+        <div><span class="i">🗺️</span><p style="margin:0"><b><a href="https://www.google.com/maps/search/?api=1&query=Fredrick+Hanson+Road+Papakura" target="_blank" rel="noopener">Open in Google Maps</a></b><span>Call ahead for the house number</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><b>Stitch &amp; Shine Papakura</b> · Headlight Restoration &amp; Perfect Fit Alterations</span>
+    <span>© <span id="yr">2026</span> · Fredrick Hanson Road, Papakura</span>
+  </div>
+</footer>
+
+<div class="fab">
+  <a class="btn btn-gold" href="tel:+64220201564">📞 Call</a>
+  <a class="btn btn-pink" href="sms:+64220201564">💬 Text</a>
+</div>
+
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>
